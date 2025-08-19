@@ -1,0 +1,32 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# URLs
+urls = {
+    'Loja 1': "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science/refs/heads/main/base-de-dados-challenge-1/loja_1.csv",
+    'Loja 2': "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science/refs/heads/main/base-de-dados-challenge-1/loja_2.csv",
+    'Loja 3': "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science/refs/heads/main/base-de-dados-challenge-1/loja_3.csv",
+    'Loja 4': "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science/refs/heads/main/base-de-dados-challenge-1/loja_4.csv"
+}
+
+# Carregar
+dados = {nome: pd.read_csv(url) for nome, url in urls.items()}
+
+# --- Faturamento ---
+faturamentos = {nome: df['Preço'].sum() for nome, df in dados.items()}
+plt.bar(faturamentos.keys(), faturamentos.values(), color='skyblue')
+plt.title('Faturamento por Loja')
+plt.ylabel('R$')
+plt.show()
+
+# --- Avaliação ---
+avaliacoes = {nome: df['Avaliação da compra'].mean() for nome, df in dados.items()}
+plt.bar(avaliacoes.keys(), avaliacoes.values(), color='orange')
+plt.title('Avaliação Média por Loja')
+plt.ylabel('Nota (0-5)')
+plt.ylim(0, 5)
+plt.show()
+
+# --- Resumo ---
+print("🏆 Maior faturamento:", max(faturamentos, key=faturamentos.get))
+print("⭐ Melhor avaliada:", max(avaliacoes, key=avaliacoes.get))
